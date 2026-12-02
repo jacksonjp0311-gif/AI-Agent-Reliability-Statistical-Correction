@@ -34,9 +34,9 @@ The paper’s formula yields \(3/64\). Ratio = \(7/3\).
 
 When \(k\le 1\) and \(\theta=1\), every \(U_m=1\). The sample variance in Equation 5 is zero and the statistic is undefined. The normal limit does not apply at this boundary.
 
-## Finite-Sample Size
+## Finite-Sample Size (tolerance null)
 
-For fair binary outputs, exact-match kernel, \(r=3\), \(M=20\):
+The finite-sample example tests the tolerance null \(\theta \ge 1/2\) (not the perfect-consistency null \(\theta=1\)). For fair binary outputs, exact-match kernel, \(r=3\), \(M=20\):
 \[
 P(K\in\{1,2\})\approx 0.0881 > 0.05.
 \]
