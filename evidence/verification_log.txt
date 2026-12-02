@@ -1,0 +1,5 @@
+E[U] = 5/8
+Var(U) = 7/64
+claimed = 3/64
+ratio = 7/3
+finite-sample false-rejection lower bound = 0.088089
