@@ -1,12 +1,12 @@
 # AI Agent Reliability: Statistical Correction
 
 **Corrected variance and finite-sample analysis for the output-consistency U-statistic**  
-James Paul Jackson · v1.0.0 · 2026-12-02
+James Paul Jackson · v1.0.1 · 2026-12-02
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![arXiv](https://img.shields.io/badge/arXiv-2605.10516-b31b1b.svg)](https://arxiv.org/abs/2605.10516)
 
-> The variance formula in Theorem 1 of Raj et al. (NeurIPS 2026) retains only the second-order term of a U-statistic. Under the paper’s own assumptions the first-order term is generally present. The perfect-consistency null produces a 0/0 test statistic, and a simple finite-sample construction exceeds the claimed size.
+> The variance formula in Theorem 1 of Raj et al. (NeurIPS 2026) retains only the second-order term of a U-statistic. Under the paper’s own assumptions the first-order term is generally present. The perfect-consistency null produces a 0/0 test statistic, and a simple finite-sample construction exceeds the claimed size even at 99% expected consistency.
 
 ## Concise Correction
 
@@ -34,13 +34,19 @@ The paper’s formula yields \(3/64\). Ratio = \(7/3\).
 
 When \(k\le 1\) and \(\theta=1\), every \(U_m=1\). The sample variance in Equation 5 is zero and the statistic is undefined. The normal limit does not apply at this boundary.
 
-## Finite-Sample Size (tolerance null)
+## Finite-Sample Size (tolerance null, including 99% consistency)
 
-The finite-sample example tests the tolerance null \(\theta \ge 1/2\) (not the perfect-consistency null \(\theta=1\)). For fair binary outputs, exact-match kernel, \(r=3\), \(M=20\):
+The finite-sample example tests the tolerance null (not the perfect-consistency null \(\theta=1\)). For fair binary outputs and the exact-match kernel, \(r=3\), \(M=20\):
 \[
 P(K\in\{1,2\})\approx 0.0881 > 0.05.
 \]
 Both cases reject a nominal 5% one-sided test (even under \(t_{19}\)).
+
+The same size violation holds at 99% expected consistency. Define the normalized positive-semidefinite kernel
+\[
+k_\varepsilon(y,z)=1-2\varepsilon+2\varepsilon\cdot\mathbf{1}[y=z].
+\]
+At \(\varepsilon=0.01\), identical answers score 1 and disagreements score 0.98, so \(\theta=0.99\). The studentized test is invariant under this positive affine transformation, and the false-rejection probability remains at least 0.0881. Moreover, \(\mathbb{E}[k_\varepsilon(y,Y)]\) is constant in \(y\), so the first-order Hoeffding term vanishes at this high-consistency tolerance boundary, contrary to the general nondegeneracy claim in Remark 2.
 
 ## Scope
 
